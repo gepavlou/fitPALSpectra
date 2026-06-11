@@ -147,18 +147,26 @@ The resulting uncertainties describe local sensitivity for the selected model, f
 
 If you use `fitPALSpectra` in published work, please cite the associated preprint and the software repository:
 
-```bibtex
-@misc{Pavlou2026fitPALSpectra,
-  author       = {Pavlou, Georgios E.},
-  title        = {{fitPALSpectra}: Python fitting of positron annihilation lifetime spectra},
-  year         = {2026},
-  howpublished = {arXiv preprint},
-  note         = {arXiv identifier to be added after announcement},
-  url          = {https://github.com/gepavlou/fitPALSpectra}
-}
+```bibitem
+\bibitem{Pavlou2026fitPALSpectra}
+G.~E. Pavlou,
+``fitPALSpectra: Python fitting of positron annihilation lifetime spectra,''
+arXiv:2606.12157 [physics.comp-ph], 2026.
+doi:10.48550/arXiv.2606.12157.
 ```
 
-After the arXiv identifier is assigned, replace the note with the final arXiv ID and link.
+```bibtex
+@misc{Pavlou2026fitPALSpectra,
+  author        = {Pavlou, Georgios E.},
+  title         = {{fitPALSpectra}: Python fitting of positron annihilation lifetime spectra},
+  year          = {2026},
+  eprint        = {2606.12157},
+  archivePrefix = {arXiv},
+  primaryClass  = {physics.comp-ph},
+  doi           = {10.48550/arXiv.2606.12157},
+  url           = {https://arxiv.org/abs/2606.12157}
+}
+```
 
 ## License
 
