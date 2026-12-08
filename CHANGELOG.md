@@ -12,6 +12,8 @@ Changes made while revising the manuscript submitted to Nuclear Instruments and 
 - `environment.json` in every output directory, and a software line in `fit.txt`, with the versions of fitPALSpectra, Python and the libraries used.
 - `pals.__version__`, `lifetime_order_permutation()` and `software_versions()`.
 - Parameters that end on a bound are reported: a warning on screen and in `fit.txt`, and `parameters_at_bounds` in `fit.json` (`parameters_at_bounds()` in `pals.fit`). Their uncertainties are not valid.
+- `validation/`: scripts, configurations, input spectra and results of the validation studies in the revised manuscript, with a README that maps each folder to the sections, tables and figures of the paper.
+- `CITATION.cff` with the citation metadata of the software and the preprint.
 
 ### Changed
 

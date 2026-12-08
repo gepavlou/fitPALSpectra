@@ -30,9 +30,11 @@ fitPALSpectra/
 │   ├── run_fit.py        # main fitting workflow
 │   └── run_simulation.py # synthetic spectrum generator
 ├── src/pals/             # library code
+├── validation/           # scripts and results of the manuscript's validation studies
 ├── pyproject.toml        # package metadata (pip install .)
 ├── requirements.txt
 ├── CHANGELOG.md
+├── CITATION.cff          # citation metadata
 ├── README.md
 └── LICENSE
 ```
@@ -153,6 +155,8 @@ The repository includes the two synthetic spectra and archived fit-output direct
   - Authoritative fit configuration: `outputs/simulated_spectrum_W_20261207_162723/pals_used.ini`
 
 To rerun one of these fits, copy the corresponding `pals_used.ini` into `configs/pals.ini` and run `python scripts/run_fit.py`. A new timestamped output directory will be created; the existing archived directory should be treated as the record of the reported manuscript run.
+
+`python validation/regenerate_examples.py` reruns both fits from their published configurations and compares them with the published tables. The other studies of the manuscript (the tin spectra of Petschke et al., the Monte Carlo tests, the LT10 comparison, and the optimizer, bound and start-value tests) are in `validation/`. Its README lists which folder belongs to which section, table and figure of the paper.
 
 ## Notes on Statistical Outputs
 
