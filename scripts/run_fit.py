@@ -12,9 +12,9 @@ if str(SRC_PATH) not in sys.path:
 import numpy as np
 
 from pals.config import load_config
-from pals.fit import fit_augmented_lagrangian, fit_unconstrained, run_lm_refinement
-from pals.model import model_spectrum_from_params, residuals_active
-from pals.parameters import build_params_from_config
+from pals.fit import fit_augmented_lagrangian, fit_unconstrained, parameters_at_bounds, run_lm_refinement
+from pals.model import get_statistic, model_spectrum_from_params, residuals_active, set_statistic
+from pals.parameters import build_params_from_config, lifetime_order_permutation
 from pals.plots import (
     plot_correlation_heatmap,
     plot_extracted_window,
@@ -35,6 +35,7 @@ from pals.reports import (
     export_json,
     export_matrix,
     export_text_report,
+    software_versions,
 )
 
 
@@ -98,6 +99,10 @@ def main():
 
     params, ia, k_s, k_0, k_g, labels = build_params_from_config(cfg)
 
+    # Fit statistic: "neyman" (data-weighted chi^2, default) or "poisson" (likelihood)
+    set_statistic(cfg["fit"].get("statistic", "neyman"))
+    print(f"Fit statistic: {get_statistic()}")
+
     use_constraints = cfg["fit"].getboolean("use_constraints", False)
 
     if use_constraints:
@@ -129,29 +134,38 @@ def main():
             cfg,
         )
 
-    use_lm = cfg["fit"].getboolean("use_lm_refinement", False)
+    # Bounded trust-region-reflective (TRF) least-squares refinement. It always runs:
+    # it polishes the coarse result and gives the uncertainties, covariance and correlation.
+    print("\n=== Running TRF refinement ===")
+    p_optimized, sigma_params, cov_matrix, corr_matrix = run_lm_refinement(
+        p_coarse,
+        ia,
+        time,
+        y,
+        dy,
+        n,
+        dt,
+        k_s,
+        k_0,
+        k_g,
+        cfg,
+    )
 
-    if use_lm:
-        print("\n=== Running LM/TRF refinement ===")
-        p_optimized, sigma_params, cov_matrix, corr_matrix = run_lm_refinement(
-            p_coarse,
-            ia,
-            time,
-            y,
-            dy,
-            n,
-            dt,
-            k_s,
-            k_0,
-            k_g,
-            cfg,
-        )
-    else:
-        print("\n=== Skipping LM refinement ===")
-        p_optimized = p_coarse.copy()
-        sigma_params = np.zeros_like(ia, dtype=float)
-        cov_matrix = None
-        corr_matrix = None
+    # Report the source and the sample components in order of increasing lifetime;
+    # intensities, fit flags, uncertainties and matrix rows/columns move with them.
+    perm = lifetime_order_permutation(p_optimized, k_s, k_0, k_g)
+    p_optimized = p_optimized[perm]
+    sigma_params = sigma_params[perm]
+    ia = ia[perm]
+    cov_matrix = cov_matrix[np.ix_(perm, perm)]
+    corr_matrix = corr_matrix[np.ix_(perm, perm)]
+
+    # A parameter that ends on a bound is not at an interior minimum; say so.
+    at_bounds = parameters_at_bounds(p_optimized, ia, labels, cfg, k_s, k_0, k_g)
+    if at_bounds:
+        print("\nWARNING: parameters on a bound: " + ", ".join(at_bounds))
+        print("  Their uncertainties are not valid and the fit may not be at the best minimum;")
+        print("  try other start values (or another seed) or wider bounds in [bounds].")
 
     f_model, _, _ = model_spectrum_from_params(
         params=p_optimized,
@@ -179,6 +193,7 @@ def main():
     final_chi_squared = np.sum(res_pure**2)
     dofs = n - np.sum(ia)
 
+    software = software_versions()
     report_str = build_text_report(
         labels,
         p_optimized,
@@ -186,6 +201,9 @@ def main():
         ia,
         final_chi_squared,
         dofs,
+        statistic=get_statistic(),
+        software=software,
+        at_bounds=at_bounds,
     )
 
     print(report_str)
@@ -216,9 +234,11 @@ def main():
     corr_heatmap_path = output_dir / "correlation_heatmap_active.png"
     corr_heatmap_pdf_path = output_dir / "correlation_heatmap_active.pdf"
 
+    export_json(output_dir / "environment.json", software)
+
     export_json(
         fit_json_path,
-        build_fit_json(labels, p_optimized, sigma_params, ia, final_chi_squared, dofs),
+        build_fit_json(labels, p_optimized, sigma_params, ia, final_chi_squared, dofs, at_bounds),
     )
 
     export_json(
@@ -226,15 +246,14 @@ def main():
         build_curve_json(time, y, f_model, dy),
     )
 
-    if use_lm:
-        export_json(
-            cov_json_path,
-            build_matrix_json(labels, ia, sigma_params, cov_matrix, kind="covariance"),
-        )
-        export_json(
-            corr_json_path,
-            build_matrix_json(labels, ia, sigma_params, corr_matrix, kind="correlation"),
-        )
+    export_json(
+        cov_json_path,
+        build_matrix_json(labels, ia, sigma_params, cov_matrix, kind="covariance"),
+    )
+    export_json(
+        corr_json_path,
+        build_matrix_json(labels, ia, sigma_params, corr_matrix, kind="correlation"),
+    )
 
     for path in [
         txt_path,
@@ -266,19 +285,18 @@ def main():
     )
     export_fit_curve(curve_path, time, y, f_model, dy)
 
-    if use_lm:
-        export_matrix(cov_path, cov_matrix)
-        export_matrix(corr_path, corr_matrix)
-        plot_correlation_heatmap(
-            corr_matrix=corr_matrix,
-            labels=labels,
-            ia=ia,
-            output_path=corr_heatmap_path,
-            output_pdf=corr_heatmap_pdf_path,
-            title="Correlation matrix",
-            active_only=True,
-            show=False,
-        )
+    export_matrix(cov_path, cov_matrix)
+    export_matrix(corr_path, corr_matrix)
+    plot_correlation_heatmap(
+        corr_matrix=corr_matrix,
+        labels=labels,
+        ia=ia,
+        output_path=corr_heatmap_path,
+        output_pdf=corr_heatmap_pdf_path,
+        title="Correlation matrix",
+        active_only=True,
+        show=False,
+    )
 
     plot_full_spectrum(
         channel_numbers=channel_numbers,

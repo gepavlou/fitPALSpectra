@@ -1,0 +1,29 @@
+run,parameter,value,LT10_uncertainty,MC_scatter,uncertainty_over_scatter
+original (Table 1),tau1 (ps),150.109,1.27181,3.50555,0.3628
+refit a (start near truth),tau1 (ps),149.525,0.801199,3.50555,0.228552
+refit b (start 0.10/0.20 ns),tau1 (ps),116.757,1.08049,3.50555,0.308222
+"refit b, Fit again",tau1 (ps),121.689,3.45727,3.50555,0.986228
+original (Table 1),tau2 (ps),498.933,3.29034,8.71984,0.377339
+refit a (start near truth),tau2 (ps),497.182,1.59428,8.71984,0.182834
+refit b (start 0.10/0.20 ns),tau2 (ps),426.587,4.16428,8.71984,0.477563
+"refit b, Fit again",tau2 (ps),434.803,5.48433,8.71984,0.628948
+original (Table 1),sample I2 (%),39.8858,0.910373,0.965932,0.942481
+refit a (start near truth),sample I2 (%),40.0421,0.551556,0.965932,0.571009
+refit b (start 0.10/0.20 ns),sample I2 (%),46.7167,0.929295,0.965932,0.962071
+"refit b, Fit again",sample I2 (%),45.9523,1.36995,0.965932,1.41827
+original (Table 1),source I2 (%),5.08482,0.495973,0.20668,2.39971
+refit a (start near truth),source I2 (%),5.14534,0.370554,0.20668,1.79289
+refit b (start 0.10/0.20 ns),source I2 (%),7.85778,0.426009,0.20668,2.0612
+"refit b, Fit again",source I2 (%),7.54484,0.441701,0.20668,2.13712
+original (Table 1),FWHM (ps),270.322,0.0577938,1.31311,0.0440128
+refit a (start near truth),FWHM (ps),270.573,0.682785,1.31311,0.519974
+refit b (start 0.10/0.20 ns),FWHM (ps),286.283,0.291679,1.31311,0.222128
+"refit b, Fit again",FWHM (ps),283.844,0.91035,1.31311,0.693276
+original (Table 1),shift (ps),-9.89017,0.783906,0.779068,1.00621
+refit a (start near truth),shift (ps),-9.78808,0.725847,0.779068,0.931686
+refit b (start 0.10/0.20 ns),shift (ps),-2.62578,0.910682,0.779068,1.16894
+"refit b, Fit again",shift (ps),-3.90294,1.5803,0.779068,2.02845
+original (Table 1),background,99.6706,0.550789,0.582282,0.945915
+refit a (start near truth),background,99.5038,0.401079,0.582282,0.688806
+refit b (start 0.10/0.20 ns),background,91.288,0.506261,0.582282,0.869444
+"refit b, Fit again",background,92.3,0.48042,0.582282,0.825065

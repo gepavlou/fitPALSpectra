@@ -1,0 +1,365 @@
+nohup: ignoring input
+6084 fits to do, 0 already in results/; 120 workers; Python 3.10.12, NumPy 2.2.6, SciPy 1.15.3
+50/6084 done, 380 s
+100/6084 done, 485 s
+150/6084 done, 589 s
+200/6084 done, 733 s
+250/6084 done, 952 s
+300/6084 done, 1080 s
+350/6084 done, 1180 s
+400/6084 done, 1236 s
+450/6084 done, 1264 s
+500/6084 done, 1287 s
+550/6084 done, 1307 s
+600/6084 done, 1322 s
+650/6084 done, 1331 s
+700/6084 done, 1337 s
+750/6084 done, 1345 s
+800/6084 done, 1351 s
+850/6084 done, 1368 s
+900/6084 done, 1379 s
+950/6084 done, 1394 s
+1000/6084 done, 1406 s
+1050/6084 done, 1413 s
+1100/6084 done, 1418 s
+1150/6084 done, 1423 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+1200/6084 done, 1429 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+1250/6084 done, 1433 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+1300/6084 done, 1436 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+1350/6084 done, 1440 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+1400/6084 done, 1442 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+1450/6084 done, 1446 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+1500/6084 done, 1449 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+1550/6084 done, 1451 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+1600/6084 done, 1455 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+1650/6084 done, 1458 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+1700/6084 done, 1461 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+1750/6084 done, 1464 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+1800/6084 done, 1467 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+1850/6084 done, 1470 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+1900/6084 done, 1473 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+1950/6084 done, 1476 s
+2000/6084 done, 1479 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+2050/6084 done, 1482 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+2100/6084 done, 1485 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+2150/6084 done, 1488 s
+2200/6084 done, 1491 s
+2250/6084 done, 1494 s
+2300/6084 done, 1496 s
+2350/6084 done, 1499 s
+2400/6084 done, 1501 s
+2450/6084 done, 1504 s
+2500/6084 done, 1506 s
+2550/6084 done, 1508 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+2600/6084 done, 1511 s
+2650/6084 done, 1513 s
+2700/6084 done, 1516 s
+2750/6084 done, 1518 s
+2800/6084 done, 1520 s
+2850/6084 done, 1523 s
+2900/6084 done, 1525 s
+2950/6084 done, 1528 s
+3000/6084 done, 1530 s
+3050/6084 done, 1532 s
+3100/6084 done, 1535 s
+3150/6084 done, 1538 s
+3200/6084 done, 1540 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+3250/6084 done, 1542 s
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+bounds_rerun/src/pals/fit.py:329: RuntimeWarning: Maximum number of iterations has been exceeded.
+  res = minimize(
+3300/6084 done, 1547 s
+3350/6084 done, 1550 s
+3400/6084 done, 1553 s
+3450/6084 done, 1557 s
+3500/6084 done, 1560 s
+3550/6084 done, 1564 s
+3600/6084 done, 1567 s
+3650/6084 done, 1570 s
+3700/6084 done, 1574 s
+3750/6084 done, 1577 s
+3800/6084 done, 1581 s
+3850/6084 done, 1584 s
+3900/6084 done, 1587 s
+3950/6084 done, 1591 s
+4000/6084 done, 1594 s
+4050/6084 done, 1597 s
+4100/6084 done, 1601 s
+4150/6084 done, 1604 s
+4200/6084 done, 1608 s
+4250/6084 done, 1611 s
+4300/6084 done, 1613 s
+4350/6084 done, 1616 s
+4400/6084 done, 1619 s
+4450/6084 done, 1621 s
+4500/6084 done, 1625 s
+4550/6084 done, 1627 s
+4600/6084 done, 1629 s
+4650/6084 done, 1632 s
+4700/6084 done, 1635 s
+4750/6084 done, 1638 s
+4800/6084 done, 1640 s
+4850/6084 done, 1643 s
+4900/6084 done, 1646 s
+4950/6084 done, 1648 s
+5000/6084 done, 1651 s
+5050/6084 done, 1654 s
+5100/6084 done, 1656 s
+5150/6084 done, 1659 s
+5200/6084 done, 1661 s
+5250/6084 done, 1662 s
+5300/6084 done, 1662 s
+5350/6084 done, 1663 s
+5400/6084 done, 1663 s
+5450/6084 done, 1663 s
+5500/6084 done, 1663 s
+5550/6084 done, 1664 s
+5600/6084 done, 1664 s
+5650/6084 done, 1664 s
+5700/6084 done, 1664 s
+5750/6084 done, 1665 s
+5800/6084 done, 1665 s
+5850/6084 done, 1665 s
+5900/6084 done, 1665 s
+5950/6084 done, 1665 s
+6000/6084 done, 1666 s
+6050/6084 done, 1666 s
+6084/6084 done, 1670 s
+finished in 1671 s

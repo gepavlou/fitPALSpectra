@@ -23,13 +23,49 @@ def create_run_output_dir(project_root: Path, spectrum_path: Path) -> Path:
     return out_dir
 
 
-def build_text_report(labels, params, sigma, ia, chi2, dofs) -> str:
+def software_versions() -> dict:
+    """
+    Versions of fitPALSpectra, Python and the libraries used in a run
+    (written to environment.json in every output directory).
+    """
+    import platform
+    from importlib import metadata
+
+    from . import __version__
+
+    versions = {
+        "fitPALSpectra": __version__,
+        "python": platform.python_version(),
+        "platform": platform.platform(),
+    }
+    for dist in ("numpy", "scipy", "matplotlib", "pandas", "plotly"):
+        try:
+            versions[dist] = metadata.version(dist)
+        except metadata.PackageNotFoundError:
+            versions[dist] = "not installed"
+    return versions
+
+
+def build_text_report(labels, params, sigma, ia, chi2, dofs, statistic="neyman", software=None,
+                      at_bounds=None) -> str:
     lines = []
     lines.append("PALS fit results")
     lines.append("================\n")
+    if software:
+        lines.append(
+            f"Software:     fitPALSpectra {software['fitPALSpectra']}, Python {software['python']}, "
+            f"NumPy {software['numpy']}, SciPy {software['scipy']}"
+        )
+    if statistic == "poisson":
+        lines.append("Statistic:    Poisson deviance (likelihood chi^2); 'Chi^2' below is the deviance")
+    else:
+        lines.append("Statistic:    chi^2 with data weights d_i = max(sqrt(y_i), 1)")
     lines.append(f"Chi^2:        {chi2:.6f}")
     lines.append(f"DOF:          {dofs}")
     lines.append(f"Chi^2_red:    {chi2 / dofs:.6f}\n")
+    if at_bounds:
+        lines.append("WARNING:      parameters on a bound: " + ", ".join(at_bounds))
+        lines.append("              their uncertainties are not valid; try other start values or wider [bounds]\n")
     lines.append("Parameters:")
     lines.append("  name                value         error        fitted")
     lines.append("  ----                -----         -----        ------")
@@ -112,7 +148,7 @@ def export_json(path, data) -> None:
         json.dump(data, f, indent=2, ensure_ascii=False, default=_to_serializable)
 
 
-def build_fit_json(labels, params, sigma, ia, chi2, dofs):
+def build_fit_json(labels, params, sigma, ia, chi2, dofs, at_bounds=None):
     """
     Structured JSON version of the fit report.
     """
@@ -120,6 +156,7 @@ def build_fit_json(labels, params, sigma, ia, chi2, dofs):
         "chi2": float(chi2),
         "dofs": int(dofs),
         "chi2_red": float(chi2 / dofs),
+        "parameters_at_bounds": list(at_bounds or []),
         "parameters": [
             {
                 "name": str(name),

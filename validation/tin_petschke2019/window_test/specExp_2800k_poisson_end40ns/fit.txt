@@ -1,0 +1,28 @@
+PALS fit results
+================
+
+Software:     fitPALSpectra 1.0.0, Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1
+Statistic:    Poisson deviance (likelihood chi^2); 'Chi^2' below is the deviance
+Chi^2:        9482.582831
+DOF:          9139
+Chi^2_red:    1.037595
+
+Parameters:
+  name                value         error        fitted
+  ----                -----         -----        ------
+  s_source                      0             0    0
+  s_sample                      1             0    0
+  I_sample_1             0.809869     0.0162048    1
+  I_sample_2             0.184159     0.0160552    1
+  I_sample_3           0.00597217   0.000234165    1
+  tau_sample_1           0.190581    0.00265406    1
+  tau_sample_2           0.378829    0.00975451    1
+  tau_sample_3            2.99182      0.154916    1
+  T0                            0             0    0
+  Delta_p_1             -0.107937     0.0245829    1
+  Delta_p_2            -0.0812422   0.000297137    1
+  omega_p_1             0.0523801     0.0139738    1
+  omega_p_2               0.94762     0.0139741    1
+  FWHM_p_1               0.340754     0.0123572    1
+  FWHM_p_2               0.199163   0.000909095    1
+  BG                      11.3257      0.043947    1

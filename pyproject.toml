@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fitpalspectra"
+version = "1.0.0"
+description = "Simulation and fitting of positron annihilation lifetime (PALS) spectra"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Georgios E. Pavlou" }]
+keywords = ["positron annihilation lifetime spectroscopy", "PALS", "spectrum fitting"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "pandas>=2.0",
+    "plotly>=5.15",
+]
+
+[project.urls]
+Repository = "https://github.com/gepavlou/fitPALSpectra"
+
+[tool.setuptools.packages.find]
+where = ["src"]

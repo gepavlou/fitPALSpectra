@@ -1,0 +1,98 @@
+{
+  "chi2": 1479.947678828989,
+  "dofs": 1512,
+  "chi2_red": 0.9788013748868974,
+  "parameters_at_bounds": [],
+  "parameters": [
+    {
+      "name": "s_source",
+      "value": 0.5,
+      "error": 0.0,
+      "fitted": 0
+    },
+    {
+      "name": "I_source_1",
+      "value": 0.9510088792809667,
+      "error": 0.001449170223428862,
+      "fitted": 1
+    },
+    {
+      "name": "I_source_2",
+      "value": 0.04899114546199998,
+      "error": 0.0014458810546134052,
+      "fitted": 1
+    },
+    {
+      "name": "tau_source_1",
+      "value": 0.5,
+      "error": 0.0,
+      "fitted": 0
+    },
+    {
+      "name": "tau_source_2",
+      "value": 2.5,
+      "error": 0.0,
+      "fitted": 0
+    },
+    {
+      "name": "s_sample",
+      "value": 0.5,
+      "error": 0.0,
+      "fitted": 0
+    },
+    {
+      "name": "I_sample_1",
+      "value": 0.7041124133712421,
+      "error": 0.012830516565134077,
+      "fitted": 1
+    },
+    {
+      "name": "I_sample_2",
+      "value": 0.2958875618856101,
+      "error": 0.012830495622307642,
+      "fitted": 1
+    },
+    {
+      "name": "tau_sample_1",
+      "value": 0.111689451259216,
+      "error": 0.003289879034221044,
+      "fitted": 1
+    },
+    {
+      "name": "tau_sample_2",
+      "value": 0.35212764965452265,
+      "error": 0.00965428941079891,
+      "fitted": 1
+    },
+    {
+      "name": "T0",
+      "value": 0.0,
+      "error": 0.0,
+      "fitted": 0
+    },
+    {
+      "name": "Delta_p_1",
+      "value": -0.010414810534368771,
+      "error": 0.0009633993216151778,
+      "fitted": 1
+    },
+    {
+      "name": "omega_p_1",
+      "value": 1.0,
+      "error": 0.0,
+      "fitted": 0
+    },
+    {
+      "name": "FWHM_p_1",
+      "value": 0.26925508594569153,
+      "error": 0.0013556208148850582,
+      "fitted": 1
+    },
+    {
+      "name": "BG",
+      "value": 99.3750483402655,
+      "error": 0.5065007096633322,
+      "fitted": 1
+    }
+  ]
+}

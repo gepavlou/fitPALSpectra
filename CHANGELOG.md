@@ -1,0 +1,32 @@
+# Changelog
+
+## 1.0.0 (2026-12)
+
+Changes made while revising the manuscript submitted to Nuclear Instruments and Methods in Physics Research A.
+
+### Added
+
+- `statistic` option in `[fit]`: `neyman` (chi-square with data weights max(sqrt(y), 1), the original behaviour and default) or `poisson` (Poisson maximum likelihood through the deviance), which avoids the bias of data-weighted chi-square at low counts.
+- `seed` option in `[fit]` for reproducible dual-annealing runs.
+- `pyproject.toml`: `pip install .` installs the `pals` package. The scripts in `scripts/` still run without installation.
+- `environment.json` in every output directory, and a software line in `fit.txt`, with the versions of fitPALSpectra, Python and the libraries used.
+- `pals.__version__`, `lifetime_order_permutation()` and `software_versions()`.
+- Parameters that end on a bound are reported: a warning on screen and in `fit.txt`, and `parameters_at_bounds` in `fit.json` (`parameters_at_bounds()` in `pals.fit`). Their uncertainties are not valid.
+
+### Changed
+
+- The TRF least-squares refinement now runs after every coarse fit, so the uncertainties, covariance and correlation matrices are always computed and written. The `use_lm_refinement` option is no longer used.
+- Fit results list the source and the sample components in order of increasing lifetime, the ordering of `sort_components_by_lifetime()`, which was previously unused; intensities, fit flags, uncertainties and matrix rows/columns are reordered with them.
+
+### Removed
+
+- seaborn is no longer listed as a requirement. The code never imported it.
+
+### Fixed
+
+- Nelder--Mead now receives the parameter bounds in the augmented-Lagrangian path too, which removes overflow warnings from unphysical trial points.
+- A trial point whose model shape is zero inside the fitting window (possible during dual annealing) gives a background-only model instead of stopping the fit with `ZeroDivisionError`.
+
+## Initial version (2026-06)
+
+Version described in the arXiv preprint (arXiv:2606.12157) and in the submitted manuscript.

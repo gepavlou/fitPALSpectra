@@ -1,0 +1,27 @@
+=== Monte Carlo (4000 fits; Table 1 bounds: tau 0.1-1.0 ns, FWHM 0.1-0.3 ns, shift +-0.2 ns, intensities 0-1, BG 0-1000)
+  fits with a parameter at a bound: none | failed fits: 0
+  scenario A: closest approach to a bound, in reported sigmas: s_tau_sample_1 11.6, s_tau_sample_2 42.3, FWHM_p_1 19.6, Delta_p_1 231.5, I_source_2 19.9, s_I_sample_2 37.8, BG 162.5
+  scenario B: closest approach to a bound, in reported sigmas: s_tau_sample_1 1.0, s_tau_sample_2 8.1, FWHM_p_1 2.2, Delta_p_1 49.8, I_source_2 3.0, s_I_sample_2 8.9, BG 43.7
+=== Optimizer comparison (920 fits)
+  close: successes at a bound 0/478 (-); misses at a bound 22/22 ({'tau_sample_2': 5, 'tau_sample_3': 12, 'tau_sample_1': 5})
+  control: successes at a bound 0/420 (-); misses at a bound 0/0 ({})
+=== Start-value test (5280 fits; tin bounds with tau_max 10 ns)
+  successes at a bound: 0/5268 {}
+  misses at a bound: 12/12 {'tau_sample_2': 3, 'omega_p_1': 2, 'omega_p_2': 2, 'tau_sample_1': 3, 'tau_sample_3': 3, 'Delta_p_1': 1, 'Delta_p_2': 1}
+=== Tin benchmark (24 reported fits; tau 0.05-6 ns, FWHM 0.1-0.5 ns, shift +-0.2 ns, omega 0-1, BG 0-1000)
+  shift2  closest approach     1.9 sigma (exp 2000k neyman, value -0.1248)
+  w1      closest approach     2.2 sigma (exp 2000k neyman, value 0.9482)
+  w2      closest approach     2.2 sigma (exp 2000k neyman, value 0.05184)
+  shift1  closest approach     2.6 sigma (exp 2000k poisson, value -0.1155)
+  tau3    closest approach     3.1 sigma (exp 500k neyman, value 4.167)
+  I2      closest approach     5.5 sigma (exp 500k poisson, value 0.1567)
+  I1      closest approach     5.6 sigma (exp 500k poisson, value 0.8376)
+  fwhm2   closest approach     7.6 sigma (exp 500k poisson, value 0.3415)
+  I3      closest approach     9.8 sigma (sim 500k neyman, value 0.002651)
+  fwhm1   closest approach    10.6 sigma (exp 1000k poisson, value 0.3303)
+  tau2    closest approach    15.5 sigma (exp 500k poisson, value 0.4018)
+  tau1    closest approach    27.2 sigma (exp 500k poisson, value 0.1932)
+  BG      closest approach    74.8 sigma (sim 500k neyman, value 0.9156)
+=== Table 1 and Table 2 fits (fit.json)
+  simulated_spectrum_1: at a bound: none; closest: tau_sample_1 0.1523 in [0.1, 1] -> 16.0 sigma, I_source_1 0.9515 in [0, 1] -> 23.8 sigma, I_source_2 0.04851 in [0, 1] -> 23.8 sigma
+  simulated_spectrum_W: at a bound: none; closest: tau_sample_1 0.1117 in [0.1, 1] -> 3.6 sigma, FWHM_p_1 0.2693 in [0.1, 0.3] -> 22.7 sigma, I_sample_1 0.7041 in [0, 1] -> 23.1 sigma

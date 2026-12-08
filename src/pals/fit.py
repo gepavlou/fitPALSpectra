@@ -1,10 +1,29 @@
 from __future__ import annotations
 
+import inspect
+
 import numpy as np
 from scipy.optimize import dual_annealing, least_squares, minimize
 
 from .model import compute_constraints, objective, residuals_active
 from .parameters import pack_active_to_full
+
+
+def _dual_annealing_seed(cfg) -> dict:
+    """
+    Optional reproducible random state for dual annealing.
+
+    [fit] seed = <integer> makes dual-annealing runs reproducible; if absent or
+    'none', SciPy draws a fresh random state (original behaviour). SciPy >= 1.15
+    names the argument 'rng', older versions 'seed'.
+    """
+    raw = cfg["fit"].get("seed", "none").strip().lower()
+    if raw in ("", "none"):
+        return {}
+    seed = int(raw)
+    if "rng" in inspect.signature(dual_annealing).parameters:
+        return {"rng": seed}
+    return {"seed": seed}
 
 
 def build_bounds_from_config(cfg, k_s: int, k_0: int, k_g: int, ia: np.ndarray):
@@ -116,6 +135,25 @@ def build_bounds_from_config(cfg, k_s: int, k_0: int, k_g: int, ia: np.ndarray):
     return bounds_all, bounds_active
 
 
+def parameters_at_bounds(params, ia, labels, cfg, k_s: int, k_0: int, k_g: int, rtol: float = 1e-6):
+    """
+    Names of the fitted parameters that ended on a lower or upper bound of [bounds].
+
+    A parameter on a bound is not at an interior minimum: its uncertainty from the
+    covariance matrix is not valid, and other start values (or seeds) or wider bounds
+    may give a better fit.
+    """
+    bounds_all, _ = build_bounds_from_config(cfg, k_s, k_0, k_g, ia)
+    if bounds_all is None:
+        return []
+    at_bounds = []
+    for name, value, flag, (lo, hi) in zip(labels, params, ia, bounds_all):
+        tol = rtol * max(1.0, abs(lo), abs(hi))
+        if flag == 1 and (abs(value - lo) <= tol or abs(value - hi) <= tol):
+            at_bounds.append(str(name))
+    return at_bounds
+
+
 def fit_unconstrained(
     params,
     ia,
@@ -141,12 +179,11 @@ def fit_unconstrained(
     method = cfg["fit"].get("method", "nelder-mead").lower()
     maxiter = cfg["fit"].getint("maxiter", 2000)
 
-    if method in ("powell", "dual_annealing"):
-        _, bounds_active = build_bounds_from_config(cfg, k_s, k_0, k_g, ia)
-        if bounds_active is None and method == "dual_annealing":
-            raise ValueError("Dual Annealing requires a [bounds] section.")
-    else:
-        bounds_active = None
+    # Bounds are used by every method (Nelder-Mead included), so no optimizer can
+    # leave the physical parameter region defined in [bounds].
+    _, bounds_active = build_bounds_from_config(cfg, k_s, k_0, k_g, ia)
+    if bounds_active is None and method == "dual_annealing":
+        raise ValueError("Dual Annealing requires a [bounds] section.")
 
     p_active0 = np.asarray(params, dtype=float)[np.asarray(ia) == 1]
 
@@ -177,6 +214,7 @@ def fit_unconstrained(
             objective,
             bounds=bounds_active,
             args=(params, ia, time, y, dy, n, dt, k_s, k_0, k_g),
+            **_dual_annealing_seed(cfg),
         )
 
         p_opt = pack_active_to_full(res.x, params, ia)
@@ -265,12 +303,11 @@ def fit_augmented_lagrangian(
     max_outer = cfg["fit"].getint("max_outer", 5)
     rho = cfg["fit"].getfloat("rho0", 1000.0)
 
-    if method in ("powell", "dual_annealing"):
-        _, bounds_active = build_bounds_from_config(cfg, k_s, k_0, k_g, ia)
-        if bounds_active is None and method == "dual_annealing":
-            raise ValueError("Dual Annealing requires a [bounds] section.")
-    else:
-        bounds_active = None
+    # Bounds are used by every method (Nelder-Mead included), so no optimizer can
+    # leave the physical parameter region defined in [bounds].
+    _, bounds_active = build_bounds_from_config(cfg, k_s, k_0, k_g, ia)
+    if bounds_active is None and method == "dual_annealing":
+        raise ValueError("Dual Annealing requires a [bounds] section.")
 
     p_all = np.asarray(params, dtype=float).copy()
     p_active = p_all[np.asarray(ia) == 1]
@@ -305,6 +342,7 @@ def fit_augmented_lagrangian(
                 augmented_objective,
                 bounds=bounds_active,
                 args=(p_all, ia, time, y, dy, n, dt, k_s, k_0, k_g, lambdas, rho),
+                **_dual_annealing_seed(cfg),
             )
             p_active_new = res.x
 
@@ -360,7 +398,7 @@ def residuals_active_augmented(
     use_constraints,
 ):
     """
-    Residual vector for LM/TRF refinement.
+    Residual vector for the TRF refinement.
 
     If constraints are enabled, append:
         sqrt(lm_weight) * h
@@ -471,7 +509,10 @@ def run_lm_refinement(
     cfg,
 ):
     """
-    Optional LM/TRF refinement after the coarse optimization.
+    Bounded trust-region-reflective (TRF) least-squares refinement after the
+    coarse optimization (the name is historical: the method is TRF, not
+    Levenberg-Marquardt). Returns the refined parameters and their
+    uncertainties, covariance and correlation.
     """
     max_nfev = cfg["fit"].getint("lm_max_nfev", 2000)
     use_constraints = cfg["fit"].getboolean("use_constraints", False)

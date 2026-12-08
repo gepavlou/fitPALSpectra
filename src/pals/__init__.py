@@ -1,9 +1,13 @@
+__version__ = "1.0.0"
+
 from .config import load_config, parse_list
 from .parameters import (
     build_param_labels,
     build_params_from_config,
     unpack_params,
     pack_active_to_full,
+    lifetime_order_permutation,
+    sort_components_by_lifetime,
 )
 from .preprocess import (
     load_spectrum_file,
@@ -18,10 +22,14 @@ from .model import (
     model_spectrum_from_params,
     objective,
     residuals_active,
+    residual_vector,
+    set_statistic,
+    get_statistic,
     compute_constraints,
 )
 from .fit import (
     build_bounds_from_config,
+    parameters_at_bounds,
     fit_unconstrained,
     augmented_objective,
     fit_augmented_lagrangian,
@@ -30,6 +38,7 @@ from .fit import (
     run_lm_refinement,
 )
 from .reports import (
+    software_versions,
     build_text_report,
     export_text_report,
     export_csv_row,
@@ -59,6 +68,8 @@ __all__ = [
     "build_params_from_config",
     "unpack_params",
     "pack_active_to_full",
+    "lifetime_order_permutation",
+    "sort_components_by_lifetime",
     "load_spectrum_file",
     "choose_fit_window",
     "prepare_fit_arrays",
@@ -69,14 +80,19 @@ __all__ = [
     "model_spectrum_from_params",
     "objective",
     "residuals_active",
+    "residual_vector",
+    "set_statistic",
+    "get_statistic",
     "compute_constraints",
     "build_bounds_from_config",
+    "parameters_at_bounds",
     "fit_unconstrained",
     "augmented_objective",
     "fit_augmented_lagrangian",
     "residuals_active_augmented",
     "compute_covariance_and_correlation",
     "run_lm_refinement",
+    "software_versions",
     "build_text_report",
     "export_text_report",
     "export_csv_row",

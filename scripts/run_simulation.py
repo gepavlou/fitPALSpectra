@@ -17,6 +17,7 @@ if str(SRC_PATH) not in sys.path:
 from pals.config import load_config, parse_list
 from pals.model import model_spectrum
 from pals.plots import plot_simulated_spectrum
+from pals.reports import export_json, software_versions
 
 
 def make_output_dir(project_root: Path, sim_name: str) -> Path:
@@ -196,6 +197,7 @@ def main():
         json.dump(truth, f, indent=2)
 
     shutil.copy(cfg_path, config_used_path)
+    export_json(out_dir / "environment.json", software_versions())
 
     plot_path = out_dir / f"{sim_name}.png"
 

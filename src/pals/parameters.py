@@ -221,12 +221,16 @@ def pack_active_to_full(p_active: np.ndarray, p_all: np.ndarray, ia: np.ndarray)
     return full
 
 
-def sort_components_by_lifetime(params, k_s, k_0, k_g, sort_source=True, sort_sample=True):
+def lifetime_order_permutation(params, k_s, k_0, k_g, sort_source=True, sort_sample=True):
     """
-    Return a copy of params where source/sample components are sorted
-    by increasing lifetime, with intensities reordered consistently.
+    Return the index array perm such that params[perm] lists the source and
+    the sample components in order of increasing lifetime, each intensity
+    moving with its lifetime. The same perm reorders the fit flags, the
+    uncertainties and the rows/columns of the covariance and correlation
+    matrices, so that all reported quantities stay consistent.
     """
-    p = np.array(params, dtype=float, copy=True)
+    p = np.asarray(params, dtype=float)
+    perm = np.arange(len(p))
 
     idx_s_source = 0
     idx_I_source = 1
@@ -237,17 +241,22 @@ def sort_components_by_lifetime(params, k_s, k_0, k_g, sort_source=True, sort_sa
     idx_tau_sample = idx_I_sample + k_0
 
     if sort_source and k_s > 1:
-        I = p[idx_I_source:idx_I_source + k_s].copy()
-        tau = p[idx_tau_source:idx_tau_source + k_s].copy()
-        order = np.argsort(tau)
-        p[idx_I_source:idx_I_source + k_s] = I[order]
-        p[idx_tau_source:idx_tau_source + k_s] = tau[order]
+        order = np.argsort(p[idx_tau_source:idx_tau_source + k_s], kind="stable")
+        perm[idx_I_source:idx_I_source + k_s] = idx_I_source + order
+        perm[idx_tau_source:idx_tau_source + k_s] = idx_tau_source + order
 
     if sort_sample and k_0 > 1:
-        I = p[idx_I_sample:idx_I_sample + k_0].copy()
-        tau = p[idx_tau_sample:idx_tau_sample + k_0].copy()
-        order = np.argsort(tau)
-        p[idx_I_sample:idx_I_sample + k_0] = I[order]
-        p[idx_tau_sample:idx_tau_sample + k_0] = tau[order]
+        order = np.argsort(p[idx_tau_sample:idx_tau_sample + k_0], kind="stable")
+        perm[idx_I_sample:idx_I_sample + k_0] = idx_I_sample + order
+        perm[idx_tau_sample:idx_tau_sample + k_0] = idx_tau_sample + order
 
-    return p
+    return perm
+
+
+def sort_components_by_lifetime(params, k_s, k_0, k_g, sort_source=True, sort_sample=True):
+    """
+    Return a copy of params where source/sample components are sorted
+    by increasing lifetime, with intensities reordered consistently.
+    """
+    perm = lifetime_order_permutation(params, k_s, k_0, k_g, sort_source, sort_sample)
+    return np.array(params, dtype=float, copy=True)[perm]

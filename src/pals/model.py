@@ -6,6 +6,50 @@ from scipy.special import erfc
 from .parameters import pack_active_to_full, unpack_params
 
 
+# ---------------------------------------------------------------------------
+# Fit statistic
+# ---------------------------------------------------------------------------
+# "neyman"  : chi^2 with data-based weights d_i = max(sqrt(y_i), 1)  (default,
+#             original behaviour)
+# "poisson" : Poisson maximum likelihood via the deviance
+#             D = 2 * sum[f_i - y_i + y_i ln(y_i / f_i)]
+#             (Baker-Cousins likelihood chi^2). The signed deviance residuals
+#             r_i = sign(y_i - f_i) * sqrt(2 [f_i - y_i + y_i ln(y_i / f_i)])
+#             satisfy sum r_i^2 = D, so every optimizer, the TRF refinement and
+#             the Jacobian-based covariance use the likelihood without further
+#             changes. Unlike data-based weights, it does not bias low-count
+#             channels (e.g. the background) downwards.
+_VALID_STATISTICS = ("neyman", "poisson")
+_STATISTIC = "neyman"
+
+
+def set_statistic(name: str) -> None:
+    """Select the fit statistic used by residuals_active() and objective()."""
+    global _STATISTIC
+    name = str(name).strip().lower()
+    if name not in _VALID_STATISTICS:
+        raise ValueError(f"Unknown fit statistic '{name}'; use one of {_VALID_STATISTICS}.")
+    _STATISTIC = name
+
+
+def get_statistic() -> str:
+    return _STATISTIC
+
+
+def residual_vector(y, f_model, dy):
+    """Residuals whose sum of squares is the selected fit statistic."""
+    y = np.asarray(y, dtype=float)
+    f_model = np.asarray(f_model, dtype=float)
+    if _STATISTIC == "neyman":
+        return (y - f_model) / np.asarray(dy, dtype=float)
+    # Poisson deviance residuals
+    f = np.maximum(f_model, 1e-12)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ylogyf = np.where(y > 0, y * np.log(np.where(y > 0, y, 1.0) / f), 0.0)
+    dev = np.maximum(2.0 * (f - y + ylogyf), 0.0)
+    return np.sign(y - f) * np.sqrt(dev)
+
+
 def psi(u, tau, s):
     """
     Vectorized version of Ψ(u; tau, s).
@@ -148,9 +192,14 @@ def model_spectrum(
     denom = np.sum(shape)
 
     if np.isclose(denom, 0.0):
-        raise ZeroDivisionError("Denominator in normalization is zero or numerically too small.")
-
-    N = num / denom
+        # The source/sample shape vanishes (e.g. all intensities ~ 0, which a global
+        # search such as dual annealing can visit inside the bounds). The profiled
+        # normalization is then undefined; use the background-only model, which gives
+        # a finite but very poor fit statistic, so the optimizer simply moves away.
+        # (Previously this raised ZeroDivisionError and aborted the whole fit.)
+        N = 0.0
+    else:
+        N = num / denom
     f = BG + N * shape
 
     return f, N
@@ -220,7 +269,7 @@ def objective(
         k_g=k_g,
     )
 
-    residuals = (np.asarray(y, dtype=float) - f_model) / np.asarray(dy, dtype=float)
+    residuals = residual_vector(y, f_model, dy)
     return np.sum(residuals**2)
 
 
@@ -252,7 +301,7 @@ def residuals_active(
         k_g=k_g,
     )
 
-    return (np.asarray(y, dtype=float) - f_model) / np.asarray(dy, dtype=float)
+    return residual_vector(y, f_model, dy)
 
 
 def compute_constraints(params, k_s, k_0, k_g):
