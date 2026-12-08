@@ -4,6 +4,14 @@ type: software
 title: "fitPALSpectra"
 abstract: "Simulation and fitting of positron annihilation lifetime (PALS) spectra."
 version: 1.0.0
+date-released: "2026-12-09"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24989251"
+    description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.24989250"
+    description: "All versions (resolves to the latest)"
 license: MIT
 repository-code: "https://github.com/gepavlou/fitPALSpectra"
 keywords:
