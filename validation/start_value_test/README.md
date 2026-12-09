@@ -8,8 +8,11 @@ simulated) many times, with both fit statistics:
 - **da**: dual annealing followed by TRF, with 20 different seeds
 
 That is 5280 fits in total. The upper lifetime bound is raised to 10 ns. Every other setting is that of the tin
-benchmark (`configs/`). `pals/` is a copy of the fitPALSpectra 1.0.0 package and `spectra/` holds the twelve
-spectra, so the folder can be copied to another computer and run there on its own.
+benchmark (`configs/`). `pals/` is the package with which the study was run and `spectra/` holds the twelve
+spectra, so the folder can be copied to another computer and run there on its own. The fitting code in `pals/` is
+identical to fitPALSpectra 1.0.0. The package predates the bound warning that 1.0.0 adds to the reports, and its
+record of the library versions also lists seaborn. The study marks parameters on a bound itself (`at_bound` in
+the results).
 
 ## Running
 

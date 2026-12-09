@@ -9,9 +9,10 @@ and records whether each fit ended on a bound:
 | Monte Carlo: scenario A (counts of Table 1) and B (ten times fewer), 1000 realizations each, both fit statistics | `mc_study.py` | 4000 |
 | The two synthetic examples: dual annealing followed by TRF with seeds 1-20 and Nelder-Mead followed by TRF, both fit statistics | `table_fits.py` | 84 |
 
-`src/pals` is the fitPALSpectra 1.0.0 package with which the studies were run. `configs/` holds the archived
-configurations of the two examples with only the bounds widened, and `data/` the two spectra. The studies need
-Python 3.9 or newer, NumPy, and SciPy.
+`src/pals` is the package with which the studies were run. It is identical to fitPALSpectra 1.0.0 except that
+its record of the library versions also lists seaborn. `configs/` holds the archived configurations of the two
+examples with only the bounds widened, and `data/` the two spectra. The studies need Python 3.9 or newer, NumPy,
+and SciPy.
 
 ## Running
 
