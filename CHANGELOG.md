@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 (2026-12)
+
+### Fixed
+
+- `outputs/all_fits_summary.csv` matches its columns by parameter name. A fit with a different set of parameters, for example a two-Gaussian resolution function after a one-Gaussian fit, was appended by position and could land under the wrong headings. A parameter that is not yet in the file now adds a column.
+- `validation/figures/build_rows.py` gives the times in Table D.2 of the paper as the median over all individual fits. It took the upper of the six per-spectrum medians before.
+
 ## 1.0.0 (2026-12)
 
 Changes made while revising the manuscript submitted to Nuclear Instruments and Methods in Physics Research A.

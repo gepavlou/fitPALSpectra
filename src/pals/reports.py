@@ -83,27 +83,43 @@ def export_text_report(path, report_str) -> None:
 
 
 def export_csv_row(path, data_file, labels, params, sigma, ia, chi2, dofs) -> None:
+    """
+    Add one fit to the summary CSV (outputs/all_fits_summary.csv).
+
+    Columns are matched by parameter name, so fits with different parameter
+    sets can share the file. A parameter that is not yet in the file adds a
+    column, and the rows already in the file are left empty there.
+    """
     path = Path(path)
-    file_exists = path.exists()
 
-    with open(path, "a", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
+    header = ["file", "chi2", "chi2_red", "dofs"]
+    row = {"file": data_file, "chi2": chi2, "chi2_red": chi2 / dofs, "dofs": dofs}
+    for name, val, err, flag in zip(labels, params, sigma, ia):
+        header += [name, name + "_err", name + "_fitted"]
+        row[name] = val
+        row[name + "_err"] = err
+        row[name + "_fitted"] = int(flag)
 
-        if not file_exists:
-            header = ["file", "chi2", "chi2_red", "dofs"]
-            for name in labels:
-                header.append(name)
-                header.append(name + "_err")
-                header.append(name + "_fitted")
-            writer.writerow(header)
+    old_rows = []
+    if path.exists() and path.stat().st_size > 0:
+        with open(path, newline="", encoding="utf-8") as f:
+            old_rows = list(csv.reader(f))
 
-        row = [data_file, chi2, chi2 / dofs, dofs]
-        for val, err, flag in zip(params, sigma, ia):
-            row.append(val)
-            row.append(err)
-            row.append(int(flag))
+    if old_rows and set(header) <= set(old_rows[0]):
+        # every column already exists: append the row under the existing header
+        with open(path, "a", newline="", encoding="utf-8") as f:
+            csv.DictWriter(f, fieldnames=old_rows[0], restval="").writerow(row)
+        return
 
-        writer.writerow(row)
+    # new file, or new columns: write the file again with all columns
+    fields = list(old_rows[0]) if old_rows else []
+    fields += [name for name in header if name not in fields]
+    rows = [dict(zip(old_rows[0], r)) for r in old_rows[1:]] if old_rows else []
+    rows.append(row)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fields, restval="")
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def export_fit_curve(path, time, y, f_model, dy) -> None:

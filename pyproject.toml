@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fitpalspectra"
-version = "1.0.0"
+version = "1.0.1"
 description = "Simulation and fitting of positron annihilation lifetime (PALS) spectra"
 readme = "README.md"
 requires-python = ">=3.9"

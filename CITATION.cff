@@ -3,12 +3,12 @@ message: "If you use fitPALSpectra, please cite the software and the associated 
 type: software
 title: "fitPALSpectra"
 abstract: "Simulation and fitting of positron annihilation lifetime (PALS) spectra."
-version: 1.0.0
+version: 1.0.1
 date-released: "2026-12-09"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24989251"
-    description: "Version 1.0.0"
+    description: "Version 1.0.0, used for the analyses in the paper"
   - type: doi
     value: "10.5281/zenodo.24989250"
     description: "All versions (resolves to the latest)"

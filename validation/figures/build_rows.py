@@ -4,6 +4,7 @@
 """
 import csv
 import json
+import statistics
 import math
 import sys
 from pathlib import Path
@@ -15,6 +16,7 @@ MC = list(csv.DictReader(open(B / "monte_carlo" / "mc_final_summary.csv", encodi
 OPT = list(csv.DictReader(open(B / "bounds_rerun" / "results" / "opt_outcomes.csv", encoding="utf-8")))
 OPTS = list(csv.DictReader(open(B / "bounds_rerun" / "results" / "opt_summary.csv", encoding="utf-8")))
 SV = list(csv.DictReader(open(B / "start_value_test" / "start_value_summary.csv", encoding="utf-8")))
+SVR = [json.loads(line) for line in open(B / "start_value_test" / "start_value_results.jsonl", encoding="utf-8")]
 LEVELS = ["500k", "1000k", "1500k", "2000k", "2500k", "2800k"]
 MCOUNT = {"500k": "0.5", "1000k": "1.0", "1500k": "1.5", "2000k": "2.0", "2500k": "2.5", "2800k": "2.8"}
 out = {}
@@ -128,15 +130,18 @@ for case, cname in (("close", "Close lifetimes"), ("control", "Table 1")):
 out["OPT"] = "\n".join(rows)
 agg = {}
 for r in SV:
-    a = agg.setdefault((r["method"], r["starts"], r["statistic"]), [0, 0, [], []])
+    a = agg.setdefault((r["method"], r["starts"], r["statistic"]), [0, 0])
     a[0] += int(r["found_minimum"]); a[1] += int(r["fits"])
+# times: median over all individual data-weighted fits of the measured and of the simulated spectra
+times = {}
+for r in SVR:
     if r["statistic"] == "neyman":
-        (a[2] if r["spectrum"].startswith("Sn_exp") else a[3]).append(float(r["median_runtime_s"]))
-med = lambda xs: sorted(xs)[len(xs) // 2]
+        t_exp, t_sim = times.setdefault((r["method"], r["starts"]), ([], []))
+        (t_exp if r["spectrum"].startswith("Sn_exp") else t_sim).append(float(r["runtime_s"]))
 rows = []
 for key in LAB:
     a, b = agg[key + ("neyman",)], agg[key + ("poisson",)]
-    m1, m2 = med(a[2]), med(a[3])
+    m1, m2 = (statistics.median(x) for x in times[key])
     tm = f"{m1:.1f} / {m2:.1f}" if m1 < 10 else f"{m1:.0f} / {m2:.0f}"
     rows.append(" & ".join([LAB[key], f"{a[0]}/{a[1]}", f"{b[0]}/{b[1]}", tm]) + r" \\")
 out["SV"] = "\n".join(rows)
