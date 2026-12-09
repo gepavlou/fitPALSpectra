@@ -1,5 +1,5 @@
 """Fig. D.1 of fitPALSpectra_manuscript.tex: how often each optimizer reaches the lowest chi-square from random starts (or dual-annealing seeds),
-with the bounds of the published examples and with wide bounds. A fit counts as successful when its chi-square
+with the original bounds of the examples and with wide bounds. A fit counts as successful when its chi-square
 is within 1 of the lowest value found for that spectrum (no fit ended between 1 and 10 above it).
 
     python3 fig_optimizer.py <opt_outcomes.csv> <start_value_summary.csv> <output.pdf>
@@ -66,7 +66,7 @@ axes[0].set_yticks(range(len(METHODS)))
 axes[0].set_yticklabels([lab for *_, lab in reversed(METHODS)], color=INK, fontsize=8)
 axes[1].set_xlabel(r"fits that reached the lowest $\chi^2$ (%)")
 handles = [Line2D([], [], marker="o", color=INK, linestyle="none", markersize=5,
-                  label="bounds of the published examples"),
+                  label="original bounds"),
            Line2D([], [], marker="o", color=INK, mfc="white", markeredgewidth=1.1, linestyle="none", markersize=5,
                   label="wide bounds")]
 fig.legend(handles=handles, loc="upper center", ncol=2, fontsize=8, bbox_to_anchor=(0.6, 1.02), labelcolor=INK,
